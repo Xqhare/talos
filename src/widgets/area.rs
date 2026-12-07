@@ -108,7 +108,9 @@ mod tests {
         let area_rect = Rect::new(2, 2, 3, 3);
         let style = Style::builder().set_fg(Colour::Normal(Normal::Red)).build();
 
-        Area::new().with_style(style).render(&mut canvas, area_rect, &thoth);
+        Area::new()
+            .with_style(style)
+            .render(&mut canvas, area_rect, &thoth);
 
         // Check inside the area
         for y in 2..5 {

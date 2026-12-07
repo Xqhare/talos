@@ -204,8 +204,14 @@ mod tests {
 
         // By default, it splits the area equally if no layout.
         // 2 items in 20 width -> 10 each.
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("A"));
-        assert_eq!(canvas.get_ccell(10, 0).char, crate::render::Grapheme::new("B"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("A")
+        );
+        assert_eq!(
+            canvas.get_ccell(10, 0).char,
+            crate::render::Grapheme::new("B")
+        );
     }
 
     #[test]
@@ -225,8 +231,14 @@ mod tests {
         sequence.render(&mut canvas, area, &thoth);
 
         // scroll_offset = 1, so only "B" should be rendered.
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("B"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("B")
+        );
         // "A" should not be rendered.
-        assert_ne!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("A"));
+        assert_ne!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("A")
+        );
     }
 }

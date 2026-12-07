@@ -106,9 +106,18 @@ mod tests {
 
         number.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("1"));
-        assert_eq!(canvas.get_ccell(1, 0).char, crate::render::Grapheme::new("2"));
-        assert_eq!(canvas.get_ccell(2, 0).char, crate::render::Grapheme::new("3"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("1")
+        );
+        assert_eq!(
+            canvas.get_ccell(1, 0).char,
+            crate::render::Grapheme::new("2")
+        );
+        assert_eq!(
+            canvas.get_ccell(2, 0).char,
+            crate::render::Grapheme::new("3")
+        );
     }
 
     #[test]
@@ -120,9 +129,18 @@ mod tests {
 
         number.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("-"));
-        assert_eq!(canvas.get_ccell(1, 0).char, crate::render::Grapheme::new("4"));
-        assert_eq!(canvas.get_ccell(2, 0).char, crate::render::Grapheme::new("2"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("-")
+        );
+        assert_eq!(
+            canvas.get_ccell(1, 0).char,
+            crate::render::Grapheme::new("4")
+        );
+        assert_eq!(
+            canvas.get_ccell(2, 0).char,
+            crate::render::Grapheme::new("2")
+        );
     }
 
     #[test]
@@ -134,9 +152,21 @@ mod tests {
 
         number.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("3"));
-        assert_eq!(canvas.get_ccell(1, 0).char, crate::render::Grapheme::new("."));
-        assert_eq!(canvas.get_ccell(2, 0).char, crate::render::Grapheme::new("1"));
-        assert_eq!(canvas.get_ccell(3, 0).char, crate::render::Grapheme::new("4"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("3")
+        );
+        assert_eq!(
+            canvas.get_ccell(1, 0).char,
+            crate::render::Grapheme::new(".")
+        );
+        assert_eq!(
+            canvas.get_ccell(2, 0).char,
+            crate::render::Grapheme::new("1")
+        );
+        assert_eq!(
+            canvas.get_ccell(3, 0).char,
+            crate::render::Grapheme::new("4")
+        );
     }
 }

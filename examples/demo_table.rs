@@ -234,7 +234,10 @@ fn main() -> Result<(), talos::TalosError> {
             .build();
 
         let mut table = Table::new(&mut table_state)
-            .with_rows(table_vec.into_iter().map(|row| row.into_iter().map(|item| Box::new(item) as Box<dyn Widget>)))
+            .with_rows(table_vec.into_iter().map(|row| {
+                row.into_iter()
+                    .map(|item| Box::new(item) as Box<dyn Widget>)
+            }))
             .with_alternate_style(table_alternate_style)
             .alternate_colour_vertically()
             .alternate_colour_horizontally()

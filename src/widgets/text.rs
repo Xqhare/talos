@@ -197,9 +197,18 @@ mod tests {
 
         text.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(4, 0).char, crate::render::Grapheme::new("A"));
-        assert_eq!(canvas.get_ccell(5, 0).char, crate::render::Grapheme::new("B"));
-        assert_eq!(canvas.get_ccell(6, 0).char, crate::render::Grapheme::new("C"));
+        assert_eq!(
+            canvas.get_ccell(4, 0).char,
+            crate::render::Grapheme::new("A")
+        );
+        assert_eq!(
+            canvas.get_ccell(5, 0).char,
+            crate::render::Grapheme::new("B")
+        );
+        assert_eq!(
+            canvas.get_ccell(6, 0).char,
+            crate::render::Grapheme::new("C")
+        );
     }
 
     #[test]
@@ -215,7 +224,10 @@ mod tests {
 
         text.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(0, 2).char, crate::render::Grapheme::new("A"));
+        assert_eq!(
+            canvas.get_ccell(0, 2).char,
+            crate::render::Grapheme::new("A")
+        );
     }
 
     #[test]

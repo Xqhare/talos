@@ -100,8 +100,8 @@ impl TitleContents {
 }
 
 fn decode_string(string: &str, thoth: &thoth::Thoth) -> Vec<Grapheme> {
-    let graphemes = thoth.segment(string).unwrap_or_else(|_| {
-        string.chars().map(|ch| ch.to_string()).collect()
-    });
+    let graphemes = thoth
+        .segment(string)
+        .unwrap_or_else(|_| string.chars().map(|ch| ch.to_string()).collect());
     graphemes.iter().map(|g| Grapheme::new(g)).collect()
 }

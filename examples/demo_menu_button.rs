@@ -198,15 +198,11 @@ fn main() -> Result<(), talos::TalosError> {
         block_box.style(sub_menu_style);
 
         let load_items: Vec<Box<dyn Widget>> = vec![Box::new(block_box)];
-        let load_menu = MenuButton::new(
-            "Load",
-            &mut sub_menu_open,
-            load_items,
-        )
-        .with_style(menu_style)
-        .with_horizontal_layout()
-        .with_child_width(30)
-        .with_child_height(3);
+        let load_menu = MenuButton::new("Load", &mut sub_menu_open, load_items)
+            .with_style(menu_style)
+            .with_horizontal_layout()
+            .with_child_width(30)
+            .with_child_height(3);
 
         // Define menu buttons for the main File menu
         // These also need a state even though they're not interactive in this demo
@@ -218,12 +214,7 @@ fn main() -> Result<(), talos::TalosError> {
         let file_items: Vec<Box<dyn Widget>> =
             vec![Box::new(save_btn), Box::new(load_menu), Box::new(exit_btn)];
 
-        let mut menu = MenuButton::new(
-            "File",
-            &mut menu_open,
-            file_items,
-        )
-        .with_style(main_style);
+        let mut menu = MenuButton::new("File", &mut menu_open, file_items).with_style(main_style);
 
         let mut footer = Text::new(format!("Last Action: {}", last_action), thoth).align_center();
         footer.render(canvas, chunks[2], thoth);

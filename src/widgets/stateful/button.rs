@@ -188,8 +188,14 @@ mod tests {
         // Should have "OK" centered.
         // inner area of 10x3 block is 8x1 (if default block has borders).
         // (8-2)/2 = 3. so it should start at x=1+3=4.
-        assert_eq!(canvas.get_ccell(4, 1).char, crate::render::Grapheme::new("O"));
-        assert_eq!(canvas.get_ccell(5, 1).char, crate::render::Grapheme::new("K"));
+        assert_eq!(
+            canvas.get_ccell(4, 1).char,
+            crate::render::Grapheme::new("O")
+        );
+        assert_eq!(
+            canvas.get_ccell(5, 1).char,
+            crate::render::Grapheme::new("K")
+        );
     }
 
     #[test]
@@ -221,8 +227,17 @@ mod tests {
         // (8-3)/2 + 1 = 2+1 = 3 + 1 (border) = 4.
         // Wait, (10-3)/2 = 3.5 -> 4.
         // Let's just check if 'Y' is there.
-        assert_eq!(canvas.get_ccell(4, 1).char, crate::render::Grapheme::new("Y"));
-        assert_eq!(canvas.get_ccell(5, 1).char, crate::render::Grapheme::new("E"));
-        assert_eq!(canvas.get_ccell(6, 1).char, crate::render::Grapheme::new("S"));
+        assert_eq!(
+            canvas.get_ccell(4, 1).char,
+            crate::render::Grapheme::new("Y")
+        );
+        assert_eq!(
+            canvas.get_ccell(5, 1).char,
+            crate::render::Grapheme::new("E")
+        );
+        assert_eq!(
+            canvas.get_ccell(6, 1).char,
+            crate::render::Grapheme::new("S")
+        );
     }
 }

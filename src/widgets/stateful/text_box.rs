@@ -131,7 +131,10 @@ mod tests {
 
         // 'A' at 0, 'B' at 1. Cursor is at 1.
         // Cell at 1 should have blink set (if highlight_style is None)
-        assert_eq!(canvas.get_ccell(1, 0).char, crate::render::Grapheme::new("B"));
+        assert_eq!(
+            canvas.get_ccell(1, 0).char,
+            crate::render::Grapheme::new("B")
+        );
         // We can't easily check blink bit from Style here unless we know its structure,
         // but we can check if it's different from default style.
         assert!(canvas.get_ccell(1, 0).style.get_blink().unwrap_or(false));

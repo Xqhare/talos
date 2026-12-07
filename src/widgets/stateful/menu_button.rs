@@ -228,7 +228,10 @@ mod tests {
 
         // Main button is at (0,0) with width 5.
         // Item should be at (5,0).
-        assert_eq!(canvas.get_ccell(5, 0).char, crate::render::Grapheme::new("┌"));
+        assert_eq!(
+            canvas.get_ccell(5, 0).char,
+            crate::render::Grapheme::new("┌")
+        );
     }
 
     #[test]
@@ -248,7 +251,10 @@ mod tests {
         // Main button is at (0,0). Item at (0,1) should NOT be rendered.
         // Button with borders: (0,1) would be '┌' if it were rendered.
         // It should be crate::render::Grapheme::default() (0) if not rendered and canvas was empty.
-        assert_eq!(canvas.get_ccell(0, 1).char, crate::render::Grapheme::default());
+        assert_eq!(
+            canvas.get_ccell(0, 1).char,
+            crate::render::Grapheme::default()
+        );
     }
 
     #[test]
@@ -271,4 +277,3 @@ mod tests {
         assert_eq!(regions[1], Rect::new(0, 2, 10, 2)); // Vertical offset
     }
 }
-

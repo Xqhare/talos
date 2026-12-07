@@ -250,7 +250,10 @@ mod tests {
         // It's a button, so it has borders.
         // Top border at y=3, bottom at y=5, left at x=0, right at x=9.
         // Text "Option 1" should be at y=4, starting at x=1.
-        assert_eq!(canvas.get_ccell(1, 4).char, crate::render::Grapheme::new("O"));
+        assert_eq!(
+            canvas.get_ccell(1, 4).char,
+            crate::render::Grapheme::new("O")
+        );
     }
 
     #[test]
@@ -264,10 +267,10 @@ mod tests {
         let item = Box::new(Text::new("Item 1", &thoth)) as Box<dyn Widget>;
         let dropdown = Dropdown::new(&mut dropdown_state, vec![item]).with_placeholder("Select");
         let area = Rect::new(0, 0, 15, 2);
-        
+
         let widget_ref: &dyn Widget = &dropdown;
         let regions = widget_ref.inner(area);
-        
+
         // Index 0: Main button, Index 1: Entire list area, Index 2: Item 1 area
         assert_eq!(regions.len(), 3);
         assert_eq!(regions[0], area);
