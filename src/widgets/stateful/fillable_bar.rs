@@ -316,7 +316,10 @@ mod tests {
             assert_eq!(canvas.get_ccell(x, 0).char, full);
         }
         for x in 5..10 {
-            assert_eq!(canvas.get_ccell(x, 0).char, crate::render::Grapheme::default());
+            assert_eq!(
+                canvas.get_ccell(x, 0).char,
+                crate::render::Grapheme::default()
+            );
         }
     }
 
@@ -336,10 +339,25 @@ mod tests {
         // x=2 is depth 2 -> '▓'
         // x=1 is '█'
         // x=0 is '█'
-        assert_eq!(canvas.get_ccell(4, 0).char, crate::render::Grapheme::new("░"));
-        assert_eq!(canvas.get_ccell(3, 0).char, crate::render::Grapheme::new("▒"));
-        assert_eq!(canvas.get_ccell(2, 0).char, crate::render::Grapheme::new("▓"));
-        assert_eq!(canvas.get_ccell(1, 0).char, crate::render::Grapheme::new("█"));
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("█"));
+        assert_eq!(
+            canvas.get_ccell(4, 0).char,
+            crate::render::Grapheme::new("░")
+        );
+        assert_eq!(
+            canvas.get_ccell(3, 0).char,
+            crate::render::Grapheme::new("▒")
+        );
+        assert_eq!(
+            canvas.get_ccell(2, 0).char,
+            crate::render::Grapheme::new("▓")
+        );
+        assert_eq!(
+            canvas.get_ccell(1, 0).char,
+            crate::render::Grapheme::new("█")
+        );
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("█")
+        );
     }
 }

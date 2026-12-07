@@ -117,14 +117,14 @@ impl Widget for CheckBox<'_> {
         let mut outer_block = Block::new();
         outer_block.set_fat_border(self.fat_border);
         let inner_rect = outer_block.inner(area);
-        
+
         let layout = LayoutBuilder::new()
             .direction(Direction::Horizontal)
             .add_constraint(Constraint::Max(1))
             .add_constraint(Constraint::Min(1))
             .build()
             .split(inner_rect);
-            
+
         vec![layout[0], layout[1]]
     }
 }
@@ -146,7 +146,10 @@ mod tests {
         // SignalBox should show '[X]' or similar.
         // In classical symbols, it should be 0x035E if clicked.
         // It is rendered in layout[0], which is at (1,1) if area is (0,0,20,3)
-        assert_eq!(canvas.get_ccell(1, 1).char, crate::render::Grapheme::new("☑"));
+        assert_eq!(
+            canvas.get_ccell(1, 1).char,
+            crate::render::Grapheme::new("☑")
+        );
 
         // Button text should be in layout[1].
         // layout[1] starts at x=2.
@@ -155,7 +158,10 @@ mod tests {
         // Button centers text: (15 - 4) / 2 + 1 = 6.
         // Start x = 3 + 6 = 9.
         // y = 1 (inner area start) + 1 (vertical center) = 2.
-        assert_eq!(canvas.get_ccell(9, 2).char, crate::render::Grapheme::new("T"));
+        assert_eq!(
+            canvas.get_ccell(9, 2).char,
+            crate::render::Grapheme::new("T")
+        );
     }
 
     #[test]
@@ -163,10 +169,10 @@ mod tests {
         let mut state = ButtonState::default();
         let checkbox = CheckBox::new("Click me", &mut state);
         let area = Rect::new(0, 0, 20, 5);
-        
+
         let widget_ref: &dyn Widget = &checkbox;
         let regions = widget_ref.inner(area);
-        
+
         // Index 0: checkmark box, Index 1: label text button area
         assert_eq!(regions.len(), 2);
         assert_eq!(regions[0].width, 1);

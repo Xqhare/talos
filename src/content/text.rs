@@ -77,9 +77,9 @@ impl TextContent {
                 if word.ends_with('\n') && word != "\n" {
                     // Remove the trailing newline, push the word and start a new line
                     let word = &word[..word.len() - 1];
-                    let word_graphemes = thoth.segment(word).unwrap_or_else(|_| {
-                        word.chars().map(|ch| ch.to_string()).collect()
-                    });
+                    let word_graphemes = thoth
+                        .segment(word)
+                        .unwrap_or_else(|_| word.chars().map(|ch| ch.to_string()).collect());
                     let word_glyphs: Vec<Grapheme> =
                         word_graphemes.iter().map(|g| Grapheme::new(g)).collect();
                     #[allow(clippy::cast_possible_truncation)]
@@ -101,9 +101,9 @@ impl TextContent {
                     continue;
                 }
 
-                let word_graphemes = thoth.segment(word).unwrap_or_else(|_| {
-                    word.chars().map(|ch| ch.to_string()).collect()
-                });
+                let word_graphemes = thoth
+                    .segment(word)
+                    .unwrap_or_else(|_| word.chars().map(|ch| ch.to_string()).collect());
                 let word_glyphs: Vec<Grapheme> =
                     word_graphemes.iter().map(|g| Grapheme::new(g)).collect();
                 #[allow(clippy::cast_possible_truncation)]
@@ -152,9 +152,9 @@ impl TextContent {
         } else {
             let split_input: Vec<&str> = content.split_inclusive('\n').collect();
             for line in split_input {
-                let line_graphemes = thoth.segment(line).unwrap_or_else(|_| {
-                    line.chars().map(|ch| ch.to_string()).collect()
-                });
+                let line_graphemes = thoth
+                    .segment(line)
+                    .unwrap_or_else(|_| line.chars().map(|ch| ch.to_string()).collect());
                 let mut buffer = Vec::with_capacity(line_graphemes.len());
                 for g in &line_graphemes {
                     buffer.push(Grapheme::new(g));

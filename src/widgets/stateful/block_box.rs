@@ -93,8 +93,7 @@ impl Widget for BlockBox<'_> {
             self.content.style(self.style);
         }
         self.block.render(canvas, area, thoth);
-        self.content
-            .render(canvas, self.block.inner(area), thoth);
+        self.content.render(canvas, self.block.inner(area), thoth);
     }
 }
 
@@ -117,11 +116,20 @@ mod tests {
         block_box.render(&mut canvas, area, &thoth);
 
         // Block border at (0,0)
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("┌"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("┌")
+        );
         // Text inside at (1,1) - Text by default is not centered unless we call align_center()
         // But here we didn't call it on Text, so it should be at the top-left of the inner area.
         // Inner area starts at (1,1).
-        assert_eq!(canvas.get_ccell(1, 1).char, crate::render::Grapheme::new("O"));
-        assert_eq!(canvas.get_ccell(2, 1).char, crate::render::Grapheme::new("K"));
+        assert_eq!(
+            canvas.get_ccell(1, 1).char,
+            crate::render::Grapheme::new("O")
+        );
+        assert_eq!(
+            canvas.get_ccell(2, 1).char,
+            crate::render::Grapheme::new("K")
+        );
     }
 }

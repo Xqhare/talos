@@ -157,7 +157,10 @@ mod tests {
 
         signal_box.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("◈"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("◈")
+        );
     }
 
     #[test]
@@ -170,7 +173,10 @@ mod tests {
 
         signal_box.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("◇"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("◇")
+        );
     }
 
     #[test]
@@ -183,6 +189,9 @@ mod tests {
 
         signal_box.render(&mut canvas, area, &thoth);
 
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("☑"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("☑")
+        );
     }
 }

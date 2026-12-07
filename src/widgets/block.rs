@@ -123,7 +123,11 @@ impl Block {
     /// # Arguments
     /// * `subtitle` - The string of the subtitle
     /// * `thoth` - The thoth to use
-    pub fn bottom_right_subtitle(mut self, subtitle: impl Into<String>, thoth: &thoth::Thoth) -> Self {
+    pub fn bottom_right_subtitle(
+        mut self,
+        subtitle: impl Into<String>,
+        thoth: &thoth::Thoth,
+    ) -> Self {
         self.title
             .set_position(&TitlePosition::BottomRight, subtitle, thoth);
         self
@@ -135,7 +139,11 @@ impl Block {
     /// # Arguments
     /// * `subtitle` - The string of the subtitle
     /// * `thoth` - The thoth to use
-    pub fn bottom_center_subtitle(mut self, subtitle: impl Into<String>, thoth: &thoth::Thoth) -> Self {
+    pub fn bottom_center_subtitle(
+        mut self,
+        subtitle: impl Into<String>,
+        thoth: &thoth::Thoth,
+    ) -> Self {
         self.title
             .set_position(&TitlePosition::BottomCenter, subtitle, thoth);
         self
@@ -147,7 +155,11 @@ impl Block {
     /// # Arguments
     /// * `subtitle` - The string of the subtitle
     /// * `thoth` - The thoth to use
-    pub fn bottom_left_subtitle(mut self, subtitle: impl Into<String>, thoth: &thoth::Thoth) -> Self {
+    pub fn bottom_left_subtitle(
+        mut self,
+        subtitle: impl Into<String>,
+        thoth: &thoth::Thoth,
+    ) -> Self {
         self.title
             .set_position(&TitlePosition::BottomLeft, subtitle, thoth);
         self

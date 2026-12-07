@@ -198,10 +198,7 @@ impl Talos {
                         current_terminal_style = ccell.style;
                     }
 
-                    write_all_bytes(
-                        &mut self.output_buffer,
-                        ccell.char.as_str().as_bytes(),
-                    )?;
+                    write_all_bytes(&mut self.output_buffer, ccell.char.as_str().as_bytes())?;
                     prev_x_cell = x;
                 }
             }

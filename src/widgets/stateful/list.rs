@@ -190,7 +190,9 @@ impl Widget for List<'_> {
 
         for i in offset..self.items.len() {
             let line_index = i - offset;
-            let y = area.y.saturating_add((line_index as u16).saturating_mul(self.item_height));
+            let y = area
+                .y
+                .saturating_add((line_index as u16).saturating_mul(self.item_height));
 
             if y >= area.bottom() {
                 break;
@@ -414,9 +416,18 @@ mod tests {
         list.render(&mut canvas, area, &thoth);
 
         // Check if items are rendered line by line
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("I"));
-        assert_eq!(canvas.get_ccell(0, 1).char, crate::render::Grapheme::new("I"));
-        assert_eq!(canvas.get_ccell(0, 2).char, crate::render::Grapheme::new("I"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("I")
+        );
+        assert_eq!(
+            canvas.get_ccell(0, 1).char,
+            crate::render::Grapheme::new("I")
+        );
+        assert_eq!(
+            canvas.get_ccell(0, 2).char,
+            crate::render::Grapheme::new("I")
+        );
     }
 
     #[test]
@@ -435,9 +446,15 @@ mod tests {
         list.render(&mut canvas, area, &thoth);
 
         // Item 2 is at y=1. Symbol should be at x=1.
-        assert_eq!(canvas.get_ccell(1, 1).char, crate::render::Grapheme::new(">"));
+        assert_eq!(
+            canvas.get_ccell(1, 1).char,
+            crate::render::Grapheme::new(">")
+        );
         // Text should be offset by 3.
-        assert_eq!(canvas.get_ccell(3, 1).char, crate::render::Grapheme::new("I"));
+        assert_eq!(
+            canvas.get_ccell(3, 1).char,
+            crate::render::Grapheme::new("I")
+        );
     }
 
     #[test]
@@ -461,9 +478,18 @@ mod tests {
         // If height is 2, and selected is 2 (index 2), scroll_offset becomes 1.
         // So Item 2 and Item 3 are shown.
         assert_eq!(state.scroll_offset, 1);
-        assert_eq!(canvas.get_ccell(0, 0).char, crate::render::Grapheme::new("I")); // This is Item 2
-        assert_eq!(canvas.get_ccell(5, 0).char, crate::render::Grapheme::new("2"));
-        assert_eq!(canvas.get_ccell(5, 1).char, crate::render::Grapheme::new("3"));
+        assert_eq!(
+            canvas.get_ccell(0, 0).char,
+            crate::render::Grapheme::new("I")
+        ); // This is Item 2
+        assert_eq!(
+            canvas.get_ccell(5, 0).char,
+            crate::render::Grapheme::new("2")
+        );
+        assert_eq!(
+            canvas.get_ccell(5, 1).char,
+            crate::render::Grapheme::new("3")
+        );
     }
 
     #[test]
@@ -472,13 +498,13 @@ mod tests {
         let mut state = ListState::default();
         let item1 = Box::new(Text::new("Item 1", &thoth)) as Box<dyn Widget>;
         let item2 = Box::new(Text::new("Item 2", &thoth)) as Box<dyn Widget>;
-        
+
         let list = List::new(&mut state, vec![item1, item2]).with_item_height(2);
         let area = Rect::new(0, 0, 10, 10);
-        
+
         let widget_ref: &dyn Widget = &list;
         let regions = widget_ref.inner(area);
-        
+
         // Index 0: List container bounds, Index 1: Item 1, Index 2: Item 2
         assert_eq!(regions.len(), 3);
         assert_eq!(regions[0], area);
